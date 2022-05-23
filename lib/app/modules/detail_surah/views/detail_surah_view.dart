@@ -14,14 +14,14 @@ class DetailSurahView extends GetView<DetailSurahController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: Text('${surah.name!.transliteration!.id}'),
-          centerTitle: true,
-        ),
-        body: ListView(
-          padding: const EdgeInsets.symmetric(horizontal: 5),
-          children: [
-            FutureBuilder<detail_surah.DetailSurah>(
+      appBar: AppBar(
+        title: Text('${surah.name!.transliteration!.id}'),
+        centerTitle: true,
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: FutureBuilder<detail_surah.DetailSurah>(
               future: controller.detailSurah('${surah.number}'),
               builder: (context, snapshot) {
                 return ListView.builder(
@@ -31,6 +31,7 @@ class DetailSurahView extends GetView<DetailSurahController> {
                   itemBuilder: ((context, index) {
                     detail_surah.Verse ayah = snapshot.data!.verses![index];
                     return Card(
+                      color: Theme.of(context).primaryColor,
                       child: Padding(
                         padding: const EdgeInsets.all(10),
                         child: Text(
@@ -44,7 +45,9 @@ class DetailSurahView extends GetView<DetailSurahController> {
                 );
               },
             ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 }
