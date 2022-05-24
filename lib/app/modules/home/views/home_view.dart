@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:get/get.dart';
-import 'package:quran_app/app/model/surah.dart';
+import 'package:quran_app/app/data/model/surah.dart';
 import 'package:quran_app/app/routes/app_pages.dart';
 
 import '../controllers/home_controller.dart';

@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-import 'package:quran_app/app/model/surah.dart';
+import 'package:quran_app/app/data/model/surah.dart';
 
 class HomeController extends GetxController {
   Future<List<Surah>> getAllSurah() async {

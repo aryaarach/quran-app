@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:get/get.dart';
-import 'package:quran_app/app/model/detail_surah.dart';
 
 import 'package:http/http.dart' as http;
+import 'package:quran_app/app/data/model/detail_surah.dart';
 
 class DetailSurahController extends GetxController {
   Future<DetailSurah> detailSurah(String id) async {

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
-import 'package:quran_app/app/model/detail_surah.dart' as detail_surah;
+import 'package:quran_app/app/data/model/surah.dart';
+import 'package:quran_app/app/data/model/detail_surah.dart' as detail_surah;
 
-import '../../../model/surah.dart';
 import '../controllers/detail_surah_controller.dart';
 
 class DetailSurahView extends GetView<DetailSurahController> {
