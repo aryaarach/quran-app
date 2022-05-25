@@ -15,11 +15,11 @@ class AppPages {
   static final routes = [
     GetPage(
       name: _Paths.home,
-      page: () => HomeView(),
+      page: () => const HomeView(),
       binding: HomeBinding(),
     ),
     GetPage(
-      name: _Paths.DETAIL_SURAH,
+      name: _Paths.detailSurah,
       page: () => DetailSurahView(),
       binding: DetailSurahBinding(),
     ),

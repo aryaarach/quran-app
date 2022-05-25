@@ -1,3 +1,14 @@
+// To parse this JSON data, do
+//
+//     final detailSurah = detailSurahFromJson(jsonString);
+
+import 'dart:convert';
+
+DetailSurah detailSurahFromJson(String str) =>
+    DetailSurah.fromJson(json.decode(str));
+
+String detailSurahToJson(DetailSurah data) => json.encode(data.toJson());
+
 class DetailSurah {
   DetailSurah({
     this.number,
@@ -17,7 +28,7 @@ class DetailSurah {
   Revelation? revelation;
   DetailSurahTafsir? tafsir;
   dynamic preBismillah;
-  List<Verse>? verses;
+  List<Verse?>? verses;
 
   factory DetailSurah.fromJson(Map<String, dynamic> json) => DetailSurah(
         number: json["number"],
@@ -38,7 +49,7 @@ class DetailSurah {
         "revelation": revelation!.toJson(),
         "tafsir": tafsir!.toJson(),
         "preBismillah": preBismillah,
-        "verses": List<dynamic>.from(verses!.map((x) => x.toJson())),
+        "verses": List<dynamic>.from(verses!.map((x) => x!.toJson())),
       };
 }
 
@@ -121,7 +132,8 @@ class DetailSurahTafsir {
 
   String? id;
 
-  factory DetailSurahTafsir.fromJson(Map<String, dynamic> json) => DetailSurahTafsir(
+  factory DetailSurahTafsir.fromJson(Map<String, dynamic> json) =>
+      DetailSurahTafsir(
         id: json["id"],
       );
 
@@ -300,11 +312,11 @@ class Id {
 
 class Text {
   Text({
-    this.arab,
+    required this.arab,
     this.transliteration,
   });
 
-  String? arab;
+  String arab;
   Transliteration? transliteration;
 
   factory Text.fromJson(Map<String, dynamic> json) => Text(
@@ -314,7 +326,7 @@ class Text {
 
   Map<String, dynamic> toJson() => {
         "arab": arab,
-        "transliteration": transliteration!.toJson(),
+        "transliteration": transliteration?.toJson(),
       };
 }
 
@@ -325,7 +337,8 @@ class Transliteration {
 
   String? en;
 
-  factory Transliteration.fromJson(Map<String, dynamic> json) => Transliteration(
+  factory Transliteration.fromJson(Map<String, dynamic> json) =>
+      Transliteration(
         en: json["en"],
       );
 

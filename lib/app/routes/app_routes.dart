@@ -4,11 +4,11 @@ part of 'app_pages.dart';
 abstract class Routes {
   Routes._();
   static const home = _Paths.home;
-  static const DETAIL_SURAH = _Paths.DETAIL_SURAH;
+  static const detailSurah = _Paths.detailSurah;
 }
 
 abstract class _Paths {
   _Paths._();
   static const home = '/home';
-  static const DETAIL_SURAH = '/detail-surah';
+  static const detailSurah = '/detail-surah';
 }
